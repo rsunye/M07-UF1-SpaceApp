@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.release
+
 plugins {
 
     alias(libs.plugins.android.application)
@@ -20,10 +22,24 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    signingConfigs {
+        create("release") {
+            storeFile = file(
+                project.findProperty("KEYSTORE_PATH") as String
+            )
+            storePassword = project.findProperty("KEYSTORE_PASSWORD") as String
+            keyAlias = project.findProperty("KEY_ALIAS") as String
+            keyPassword = project.findProperty("KEY_PASSWORD") as String
+
+        }
+    }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            getByName("release") {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
