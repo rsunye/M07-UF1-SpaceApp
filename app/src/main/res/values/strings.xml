@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SpaceApp2</string>
+    <string name="generic_bt_retry">Reintentar</string>
+    <string name="error_open_link">Error al abrir el enlace</string>
+    <string name="rocket_not_found">Cohete no encontrado</string>
+    <string name="bt_wikipedia">Más info (Wikipedia)</string>
+    <string name="not_available">No disponible</string>
+</resources>
